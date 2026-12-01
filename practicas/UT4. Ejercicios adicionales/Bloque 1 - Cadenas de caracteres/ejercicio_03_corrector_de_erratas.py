@@ -18,3 +18,31 @@ texto corregido, usando únicamente slicing y concatenación:
 Corrige con ellas las erratas "Hela" → "Hola", "Holla" → "Hola" y "pyhton" → "python", y
 comprueba que las variables originales conservan su valor.
 """
+
+
+def cambiar_caracter(texto: str, posicion: int, nuevo: str) -> str:
+    return texto[:posicion] + nuevo + texto[posicion+1:]
+
+
+def quitar_caracter(texto: str, posicion: int) -> str:
+    return texto[:posicion] + texto[posicion+1:]
+
+
+def intercambiar_letras(texto: str, posicion: int) -> str:
+    if posicion < 0 or posicion + 1 >= len(texto):
+        return texto
+
+    antes = texto[:posicion]
+    primera = texto[posicion:posicion + 1]
+    segunda = texto[posicion + 1:posicion + 2]
+    despues = texto[posicion + 2:]
+    return antes + segunda + primera + despues
+
+
+original_cambio = "Hela"
+original_eliminacion = "Holla"
+original_intercambio = "pyhton"
+
+print("Corregido:", cambiar_caracter(original_cambio, 1, "o"), "| Original:", original_cambio)
+print("Corregido:", quitar_caracter(original_eliminacion, 2), "| Original:", original_eliminacion)
+print("Corregido:", intercambiar_letras(original_intercambio, 2), "| Original:", original_intercambio)
