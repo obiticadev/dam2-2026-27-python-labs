@@ -1,0 +1,4 @@
+{
+    "python.useEnvironmentsExtension": false,
+    "python.defaultInterpreterPath": "${workspaceFolder}/Bloque 1 - Cadenas de caracteres/.venv/bin/python"
+}

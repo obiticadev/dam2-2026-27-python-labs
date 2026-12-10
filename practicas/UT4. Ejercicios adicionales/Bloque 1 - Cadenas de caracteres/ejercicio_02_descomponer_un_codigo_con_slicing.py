@@ -12,3 +12,15 @@ devuelva un texto como "País: ES | Año: 2026 | Serie: 457 | Talla: XL" (el nú
 serie debe mostrarse sin ceros a la izquierda). Muestra además, para el mismo código,
 sus dos últimos caracteres y el código invertido.
 """
+
+
+def describir_codigo(codigo: str) -> str:
+    separador = " | "
+    pais = "País: " + codigo[:2] + separador
+    ano = "Año: " + codigo[3:7] + separador
+    serie = "Serie: " + str(int(codigo[8:13])) + separador
+    talla = "Talla: " + codigo[14:]
+    return (pais+ano+serie+talla)
+
+
+print(describir_codigo("ES-2026-00457-XL"))
